@@ -1,313 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEVXZY</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #E9ECEF;
-  --ink: #151A21;
-  --muted: #566070;
-  --rule: #C5CBD4;
-  --accent: #1F4FD8;
-  --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: 17px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
-
-/* sidebar */
-.side {
-  position: sticky; top: 0;
-  height: 100vh;
-  padding: 56px 36px 36px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  border-right: 1px solid var(--rule);
-}
-.name { font-size: 30px; font-weight: 800; line-height: 1; letter-spacing: 0.02em; }
-.status { display: flex; align-items: center; gap: 9px; font-size: 14px; color: var(--muted); margin-top: 18px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #8A93A0; flex-shrink: 0; }
-.dot.online { background: #2E9E5B; }
-.dot.idle { background: #D9A400; }
-.dot.dnd { background: #D23B3B; }
-
-.tree { margin-top: 48px; font-size: 15px; }
-.tree ul { list-style: none; margin-left: 5px; border-left: 1px solid var(--rule); }
-.tree a { display: block; text-decoration: none; padding: 6px 12px; margin-left: 10px; }
-.tree a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.tree a.active { background: var(--accent); color: #fff; text-decoration: none; }
-
-.side-foot { font-size: 12px; color: var(--muted); line-height: 1.5; }
-.side-foot p + p { margin-top: 2px; }
-
-/* content */
-main { padding: 72px clamp(28px, 7vw, 96px) 120px; max-width: 900px; }
-section { scroll-margin-top: 48px; }
-section + section { margin-top: 128px; }
-
-h2 {
-  font-size: clamp(34px, 5vw, 56px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  margin-bottom: 44px;
-}
-
-/* about */
-.greeting, .title { font-size: clamp(22px, 3.2vw, 46px); font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; white-space: nowrap; }
-.title { margin-top: 6px; }
-.greeting { font-size: clamp(16px, 1.7vw, 24px); font-weight: 700; letter-spacing: 0; }
-.greeting span { color: var(--muted); }
-.about-body { margin-top: 36px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: start; }
-.about-text p { max-width: 32em; }
-.about-text p + p { margin-top: 1em; }
-.portrait { width: 168px; aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(1) contrast(1.05); display: block; }
-.stats { display: flex; gap: 44px; flex-wrap: wrap; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule); }
-.stat-num { display: block; font-size: 30px; font-weight: 700; line-height: 1.1; }
-.stat-label { font-size: 14px; color: var(--muted); }
-
-/* experience */
-.job { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-.job:first-of-type { border-top: 1px solid var(--rule); }
-.job-when { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
-.job-co { font-weight: 700; font-size: 20px; line-height: 1.2; }
-.job-role { color: var(--muted); font-size: 15px; margin-top: 3px; }
-.exp-note { margin-top: 28px; color: var(--muted); }
-
-/* expertise */
-.skill { padding: 18px 0; border-bottom: 1px solid var(--rule); font-size: 18px; }
-.skill:first-of-type { border-top: 1px solid var(--rule); }
-.skills-block { margin-top: 36px; }
-.skills-label { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
-.skills-list { font-weight: 600; }
-
-/* contact */
-.contact-sub { color: var(--muted); max-width: 30em; margin-top: -16px; }
-.contact-list { margin-top: 40px; }
-.row {
-  display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline;
-  width: 100%; padding: 18px 0;
-  border: 0; border-bottom: 1px solid var(--rule);
-  background: none; text-align: left; cursor: pointer;
-  font: inherit; color: inherit; text-decoration: none;
-}
-.row:first-child { border-top: 1px solid var(--rule); }
-.row-label { font-size: 14px; color: var(--muted); }
-.row-value { font-weight: 600; font-size: 19px; word-break: break-word; }
-.row:hover .row-value { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-
-@media (max-width: 860px) {
-  .layout { display: block; }
-  .side { position: static; height: auto; padding: 28px 24px 0; border-right: 0; }
-  .tree { margin-top: 22px; }
-  .tree ul { display: flex; gap: 4px; border-left: 0; margin-left: -12px; overflow-x: auto; }
-  .tree a { margin-left: 0; white-space: nowrap; }
-  .side-foot { display: none; }
-  main { padding: 48px 24px 80px; }
-  section + section { margin-top: 88px; }
-  .about-body { grid-template-columns: 1fr; }
-  .portrait { width: 132px; order: -1; }
-  .job, .row { grid-template-columns: 1fr; gap: 4px; }
-  .job-when { order: 2; padding-top: 0; margin-top: 4px; }
-  .stats { gap: 28px; }
-  .greeting, .title { font-size: 6vw; }
-  .greeting { font-size: 4.2vw; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xzy</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="layout">
-
-  <aside class="side">
-    <div>
-      <h1 class="name">DEVXZY</h1>
-      <p class="status"><span class="dot" id="dot"></span><span id="status-text">Connecting...</span></p>
-
-      <nav class="tree" aria-label="Sections">
-        <ul>
-          <li><a href="#about" class="active">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#expertise">Expertise</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="side-foot">
-      <p>© 2025 DEVXZY All Right Reserved.</p>
-    </div>
-  </aside>
-
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
   <main>
-
-    <section id="about">
-      <p class="greeting"><span>Hello, I'm</span> DEVXZY</p>
-      <p class="title">ROBLOX DEVELOPER</p>
-      <div class="about-body">
-        <div class="about-text">
-          <p>I’ve been developing for almost 2 years, gaining experience in game development and improving my skills.</p>
-          <p>I’m passionate about learning new things, especially exploring different game genres to expand my knowledge and creativity.</p>
-        </div>
-        <img class="portrait" src="assets/photo.jpg" alt="DEVXZY" onerror="this.remove()">
-      </div>
-      <div class="stats">
-        <div><span class="stat-num">2</span><span class="stat-label">Years of Experience</span></div>
-        <div><span class="stat-num">4</span><span class="stat-label">Projects Done</span></div>
-        <div><span class="stat-num">4</span><span class="stat-label">Happy Clients</span></div>
-      </div>
+    <section class="hero" id="home">
+      <h1 class="intro">Hello, I'm <span>DEVXZY</span></h1>
+      <p class="description">I am a Roblox developer with almost two years of experience. I've contributed to Roblox games with over 3 million visits. I also make game thumbnails, build websites, and create Discord bots. I enjoy learning new things and gaining experience with every project.</p>
+      <img class="portrait" src="assets/about-cat-cutout.png" alt="Black cat with golden eyes">
+      <span class="stack stack-scripter">Scripter</span>
+      <span class="stack stack-builder">Builder</span>
+      <span class="stack stack-web">Web Developer</span>
+      <span class="stack stack-discord">Discord Bot Developer</span>
     </section>
-
-    <section id="experience">
-      <h2>EXPERIENCE</h2>
-      <div class="job">
-        <div class="job-when">4/11/25 TO 10/9/25</div>
-        <div><div class="job-co">Stim City Roleplay</div><div class="job-role">FULL PROJECT DEVELOPER (OWN PROJECT) </div></div>
-      </div>
-      <div class="job">
-        <div class="job-when">10/16/25 TO 11/12/25</div>
-        <div><div class="job-co">Echoes Of Heaven</div><div class="job-role">BUILDER / SCRIPTER</div></div>
-      </div>
-      <div class="job">
-        <div class="job-when">9/30/25 TO 1/1/26</div>
-        <div><div class="job-co">The Billionaire City</div><div class="job-role">FULL PROJECT DEVELOPER</div></div>
-      </div>
-      <div class="job">
-        <div class="job-when">2/20/26 TO 4/5/26</div>
-        <div><div class="job-co">Skyline City Rp</div><div class="job-role">SCRIPTER</div></div>
-      </div>
-      <div class="job">
-        <div class="job-when">9/19/2026 TO 10/30/26 </div>
-        <div><div class="job-co">Call A Pet</div><div class="job-role">SCRIPTER</div></div>
-      </div>
-    </section>
-
-    <section id="expertise">
-      <h2>EXPERTISE</h2>
-      <div class="skill">FULL PROJECT SYSTEM</div>
-      <div class="skill">HUD HUNGER / HEALTH / ARMOR / OTHERS.</div>
-      <div class="skill">BUILD HOUSE / MANSION / CUSTOM MAP / CUSTOM BUILDING / OTHERS.</div>
-      <div class="skills-block">
-        <p class="skills-label">SKILLS</p>
-        <p class="skills-list">BUILDER, SCRIPTER, UI DESIGNER</p>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2>LET'S WORK TOGETHER</h2>
-      <p class="contact-sub">Available for Roblox Projects, full-time &amp; collaborations. Hit me up on any of these platforms.</p>
-      <div class="contact-list">
-        <button class="row" id="discord-row" type="button">
-          <span class="row-label">Discord</span>
-          <span class="row-value" id="discord-value">Loading...</span>
-        </button>
-        <a class="row" href="https://www.tiktok.com/@dfwcxt" target="_blank" rel="noopener">
-          <span class="row-label">TikTok</span>
-          <span class="row-value">@dfwcxt</span>
+    <section class="info-section" id="experience">
+      <p class="eyebrow">Experience</p>
+      <h2>Projects I've worked on.</h2>
+      <div class="experience-list">
+        <a class="experience-card" href="https://www.roblox.com/games/80563801771233/OSM" target="_blank" rel="noopener noreferrer" aria-label="Open Stim City Roleplay on Roblox">
+          <p class="experience-date">Apr 11, 2025 to Oct 9, 2025</p>
+          <div class="experience-project">
+            <h3>Stim City Roleplay</h3>
+            <div class="experience-meta"><span class="experience-note">Own Project</span><span class="experience-role">Full Project Developer</span></div>
+          </div>
+          <span class="experience-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="row" href="mailto:devxzybusiness@gmail.com">
-          <span class="row-label">Email</span>
-          <span class="row-value">devxzybusiness@gmail.com</span>
+        <a class="experience-card" href="https://www.roblox.com/games/125949969402795/Echoes-Of-Heaven" target="_blank" rel="noopener noreferrer" aria-label="Open Echoes Of Heaven on Roblox">
+          <p class="experience-date">Oct 16, 2025 to Nov 12, 2025</p>
+          <div class="experience-project">
+            <h3>Echoes Of Heaven</h3>
+            <div class="experience-meta"><span class="experience-note">Contract</span><span class="experience-role">Builder / Scripter</span></div>
+          </div>
+          <span class="experience-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="experience-card" href="https://www.roblox.com/games/110701528865233/The-Billionaire-City-RP" target="_blank" rel="noopener noreferrer" aria-label="Open The Billionaire City on Roblox">
+          <p class="experience-date">Sep 30, 2025 to Jan 1, 2026</p>
+          <div class="experience-project">
+            <h3>The Billionaire City</h3>
+            <div class="experience-meta"><span class="experience-note">Maintained</span><span class="experience-role">Full Project Developer</span></div>
+          </div>
+          <span class="experience-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="experience-card" href="https://www.roblox.com/games/77970241661940/Skyline-City-RP" target="_blank" rel="noopener noreferrer" aria-label="Open Skyline City RP on Roblox">
+          <p class="experience-date">Feb 20, 2026 to Apr 5, 2026</p>
+          <div class="experience-project">
+            <h3>Skyline City RP</h3>
+            <div class="experience-meta"><span class="experience-note">Contract</span><span class="experience-role">Scripter</span></div>
+          </div>
+          <span class="experience-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="experience-card" href="https://www.roblox.com/games/94609885506003/Call-A-Pet" target="_blank" rel="noopener noreferrer" aria-label="Open Call A Pet on Roblox">
+          <p class="experience-date">Sep 19, 2026 to Oct 30, 2026</p>
+          <div class="experience-project">
+            <h3>Call A Pet</h3>
+            <div class="experience-meta"><span class="experience-note">Volunteer</span><span class="experience-role">Scripter</span></div>
+          </div>
+          <span class="experience-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </section>
-
+    <section class="info-section" id="projects">
+      <p class="eyebrow">Projects</p>
+      <p class="project-note">Everything shown here is a sample of my work.</p>
+      <h2>Roblox builds.</h2>
+      <div class="build-gallery">
+        <a class="build-image" href="assets/build-01.png" target="_blank" rel="noopener noreferrer" aria-label="View stone hall build"><img src="assets/build-01.png" alt="Stone hall build with arched doorways" loading="lazy"></a>
+        <a class="build-image" href="assets/build-02.png" target="_blank" rel="noopener noreferrer" aria-label="View stone hall build"><img src="assets/build-02.png" alt="Upper floor of the stone hall" loading="lazy"></a>
+        <a class="build-image" href="assets/build-03.png" target="_blank" rel="noopener noreferrer" aria-label="View stone hall build"><img src="assets/build-03.png" alt="Interior view of the stone hall" loading="lazy"></a>
+      </div>
+      <h2 class="thumbnail-heading">Thumbnails.</h2>
+      <div class="thumbnail-gallery">
+        <a class="thumbnail-image" href="assets/thumbnail-01.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Call A Pet thumbnail"><img src="assets/thumbnail-01.jpg" alt="Call A Pet Roblox game thumbnail" loading="lazy"></a>
+        <a class="thumbnail-image" href="assets/thumbnail-02.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Call A Pet thumbnail"><img src="assets/thumbnail-02.jpg" alt="Call A Pet dragon game thumbnail" loading="lazy"></a>
+        <a class="thumbnail-image" href="assets/thumbnail-03.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Call A Pet thumbnail"><img src="assets/thumbnail-03.jpg" alt="Call A Pet Roblox thumbnail with pets" loading="lazy"></a>
+      </div>
+      <h2 class="thumbnail-heading">UI Design.</h2>
+      <div class="ui-gallery">
+        <a class="ui-image" href="assets/ui-01.png" target="_blank" rel="noopener noreferrer" aria-label="View Roblox invite prompt UI"><img src="assets/ui-01.png" alt="Roblox invite prompt interface" loading="lazy"></a>
+        <a class="ui-image" href="assets/ui-02.png" target="_blank" rel="noopener noreferrer" aria-label="View Roblox invite players UI"><img src="assets/ui-02.png" alt="Roblox invite players interface" loading="lazy"></a>
+        <a class="ui-image" href="assets/ui-03.png" target="_blank" rel="noopener noreferrer" aria-label="View Roblox menu UI"><img src="assets/ui-03.png" alt="Roblox invite, play, and about menu" loading="lazy"></a>
+        <a class="ui-image" href="assets/ui-04.png" target="_blank" rel="noopener noreferrer" aria-label="View Roblox player HUD UI"><img src="assets/ui-04.png" alt="Roblox player status HUD interface" loading="lazy"></a>
+      </div>
+      <h2 class="thumbnail-heading">Script.</h2>
+      <p class="script-status">Under development.</p>
+    </section>
+    <section class="info-section contact-section" id="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's connect.</h2>
+    </section>
   </main>
-</div>
-
-<script>
-/* active section in sidebar */
-const links = [...document.querySelectorAll('.tree a')];
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-    }
-  });
-}, { rootMargin: '-35% 0px -55% 0px' });
-links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
-
-/* Discord status via Lanyard */
-const DISCORD_USER_ID = '1497283975444566116';
-const dot = document.getElementById('dot');
-const statusText = document.getElementById('status-text');
-const discordValue = document.getElementById('discord-value');
-const discordRow = document.getElementById('discord-row');
-let handle = '';
-
-const statusLabels = {
-  online: 'Currently Online',
-  idle: 'Currently Idle',
-  dnd: 'Currently Do Not Disturb',
-  offline: 'Currently Offline'
-};
-
-function applyData(d) {
-  const status = d.discord_status || 'offline';
-  dot.className = 'dot ' + status;
-
-  const act = d.activities && d.activities.find(a => a.type !== 4);
-  const custom = d.activities && d.activities.find(a => a.type === 4);
-  if (act) {
-    statusText.textContent = (act.type === 0 ? 'Playing ' : act.type === 2 ? 'Listening to ' : '') + act.name;
-  } else if (custom && custom.state) {
-    statusText.textContent = custom.state;
-  } else {
-    statusText.textContent = statusLabels[status] || statusLabels.offline;
-  }
-
-  if (d.discord_user && d.discord_user.username) {
-    handle = d.discord_user.username;
-    discordValue.textContent = '@' + handle;
-  }
-}
-
-fetch('https://api.lanyard.rest/v1/users/' + DISCORD_USER_ID)
-  .then(r => r.json())
-  .then(j => { if (j.success) applyData(j.data); else { statusText.textContent = 'Discord'; discordValue.textContent = '—'; } })
-  .catch(() => { statusText.textContent = 'Discord'; discordValue.textContent = '—'; });
-
-function connectWS() {
-  const ws = new WebSocket('wss://api.lanyard.rest/socket');
-  let hb;
-  ws.onmessage = e => {
-    const msg = JSON.parse(e.data);
-    if (msg.op === 1) {
-      hb = setInterval(() => ws.readyState === 1 && ws.send(JSON.stringify({ op: 3 })), msg.d.heartbeat_interval);
-      ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: DISCORD_USER_ID } }));
-    }
-    if (msg.op === 0 && (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE')) applyData(msg.d);
-  };
-  ws.onclose = () => { clearInterval(hb); setTimeout(connectWS, 5000); };
-  ws.onerror = () => ws.close();
-}
-connectWS();
-
-/* copy Discord handle */
-discordRow.addEventListener('click', () => {
-  if (!handle) return;
-  const done = () => {
-    discordValue.textContent = 'Copied';
-    setTimeout(() => { discordValue.textContent = '@' + handle; }, 1400);
-  };
-  if (navigator.clipboard) navigator.clipboard.writeText(handle).then(done).catch(() => {});
-});
-</script>
+  <script src="script.js" defer></script>
 </body>
 </html>
